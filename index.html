@@ -17,7 +17,7 @@ select{appearance:auto}button{cursor:pointer;text-align:left;margin:6px 0}
 .opt.sel{border-color:var(--ac);border-width:2px}
 .bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 .vt{margin:2px 0 8px 28px;align-items:center;gap:6px}.mini.on{background:var(--ac);color:#fff}.sm{font-size:14px;color:var(--mu)}.ex{margin-top:10px;padding:10px;border-left:3px solid var(--ac);font-size:15px}
-.row{display:flex;gap:8px}.row button{text-align:center}
+.row{display:flex;gap:8px}.dock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-top:8px;box-shadow:0 -8px 8px -6px rgba(0,0,0,.15)}.dock button{margin:0}.row button{text-align:center}
 .chb{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.chb label{flex:1;margin:0}
 .chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--fg);font-size:15px;cursor:pointer}
 .chk input{width:20px;height:20px;flex:none;margin:0}
@@ -119,7 +119,7 @@ if(!cfg){try{localStorage.setItem('cfg',JSON.stringify({n,sh,inst:ins,src:$("src
 function show(){const x=P[i],a=ans[i];
 A.innerHTML=`<div class="bar"><i style="width:${i/P.length*100}%"></i></div><p class="sm">第 ${i+1}／${P.length} 題・${S[x.s]}${x.t?"・老師題庫#"+x.t:""}・快捷鍵：1～4 選答、Enter 確認／下一題</p>
 <div class="card"><b>${x.q}</b>${x.g!=null?`<img class="fig" src="${IMGS[x.g]}" alt="簡報圖">`:""}${x.o.map((t,k)=>`<button class="opt" id="o${k}" onclick="pick(${k})">${k+1}. ${t}</button>`).join("")}<div id="fb"></div></div>
-<div class="row"><button onclick="home()">離開</button><button class="pri" style="margin:6px 0" id="nb2" onclick="enter()">${i==P.length-1?"交卷":"下一題"}</button></div>`;
+<div class="row dock"><button onclick="home()">離開</button><button class="pri" style="margin:0" id="nb2" onclick="enter()">${i==P.length-1?"交卷":"下一題"}</button></div>`;
 if(a!==undefined)mark();upb()}
 function pick(k){if(inst&&conf[i])return;ans[i]=k;mseen(P[i].q);sv();mark()}
 function nl(x){return x.nm?"<br>"+x.o.filter(t=>t!=x.c&&x.nm[t]).map(t=>"• "+(x.nm[t].startsWith("錯：")?"「"+t+"」"+x.nm[t]:x.nm[t])).join("<br>"):""}
